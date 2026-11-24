@@ -229,7 +229,7 @@ END;
 CREATE TABLE schedules (
     schedule_id         INTEGER PRIMARY KEY AUTOINCREMENT,
     target_id           INTEGER NOT NULL REFERENCES targets (target_id) ON DELETE CASCADE,
-    scanner             TEXT    NOT NULL CHECK (scanner IN ('opensquat', 'hibs', 'subfinder')),
+    scanner             TEXT    NOT NULL CHECK (scanner IN ('opensquat', 'hibs', 'shodan')),
     -- Standard 5-field cron expression, e.g. "0 3 * * 1" (Mondays at 03:00).
     cron                TEXT    NOT NULL CHECK (length(cron) BETWEEN 9 AND 100),
     -- 0 pauses the schedule.
